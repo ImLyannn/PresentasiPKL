@@ -40,13 +40,14 @@
 .id-card{position:relative;flex:.85;max-width:36%;min-width:260px;padding:calc(var(--u)*2.8);border-radius:calc(var(--r)*1.4);background:var(--c-lav);transform:rotate(-3deg);box-shadow:0 30px 40px -28px rgba(60,50,110,.55)}
 .id-card__dot{position:absolute;top:calc(var(--u)*2.6);right:calc(var(--u)*2.6);width:calc(var(--u)*1.1);aspect-ratio:1;border-radius:50%;background:var(--c-blue)}
 .id-card .logo{width:calc(var(--u)*7);margin:calc(var(--u)*1.6) 0;border-style:dashed;font-size:var(--fs-xs);text-align:center}
+.id-card .logo:has(img){border-style:solid}
 .id-card__school{font-family:var(--font-title);font-size:var(--fs-quote);padding-bottom:calc(var(--u)*1.6);border-bottom:1px solid rgba(38,80,219,.2)}
 .id-card__row{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding-top:calc(var(--u)*1.2);font-size:var(--fs-sm)}
 .id-card__row span:first-child{font-size:var(--fs-xs);color:var(--c-muted)}
 
 /* Slide 2 — menu */
 .menu__head{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--gap)}
-.menu__hint{max-width:28ch;color:var(--c-muted);font-size:var(--fs-sm);line-height:1.6;white-space:pre-line}
+.menu__hint{max-width:32ch;color:var(--c-muted);font-size:var(--fs-sm);line-height:1.6;white-space:pre-line}
 .menu__board{position:relative;flex:1;min-height:0;margin-top:1.5vh}
 .menu-card{position:absolute;display:flex;flex-direction:column;justify-content:space-between;text-align:left;padding:calc(var(--u)*1.8) calc(var(--u)*2);border-radius:var(--r);box-shadow:0 16px 22px -18px rgba(40,40,70,.5);transform:rotate(var(--tilt));transition:transform .25s var(--ease),box-shadow .25s}
 .menu-card:hover,.menu-card:focus-visible{transform:rotate(0) translateY(-6px) scale(1.03);box-shadow:0 24px 30px -18px rgba(40,40,70,.55);z-index:3}
