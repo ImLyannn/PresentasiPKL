@@ -66,9 +66,11 @@ h1{font:700 clamp(38px,4.8vw,64px)/1.02 'Bricolage Grotesque',system-ui,sans-ser
 .pill{display:inline-flex;align-items:center;gap:8px;margin:0 0 22px;padding:7px 14px;border:1px solid var(--line);border-radius:99px;background:var(--surf);font:600 12px/1 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .pill i{width:8px;height:8px;border-radius:50%;background:#E9A81C}
 .pts{align-self:stretch;list-style:none;counter-reset:n;margin:0;padding:0;max-width:34em}
-.pts li{counter-increment:n;display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-weight:600}
+.pts li{counter-increment:n;display:flex;align-items:flex-start;gap:14px;padding:14px 0;border-top:1px solid var(--line);font-weight:600}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.act .btn{text-decoration:none}
 .pts li:last-child{border-bottom:1px solid var(--line)}
-.pts li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 14%,var(--surf));color:var(--ct)}
+.pts li::before{content:counter(n);flex:none;margin-top:2px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;background:color-mix(in srgb,var(--c) 14%,var(--surf));color:var(--ct)}
 
 /* ============ Kartu visual ============ */
 .vis{background:color-mix(in srgb,var(--c) 10%,var(--surf));border:1px solid color-mix(in srgb,var(--c) 26%,transparent);border-radius:28px;padding:22px;aspect-ratio:1.12;display:grid;place-items:center;min-width:0}
@@ -96,10 +98,6 @@ h1{font:700 clamp(38px,4.8vw,64px)/1.02 'Bricolage Grotesque',system-ui,sans-ser
 .nd.dz rect{stroke-dasharray:4 4}.nd.dz text{fill:var(--mut)}
 .dot{fill:var(--surf);stroke:var(--ct);stroke-width:3}
 .sd{fill:var(--ct);opacity:.55}
-.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px;width:100%}
-.mc{background:var(--surf);border:1px solid var(--line);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.mc b{font-size:14px}.mc svg{width:100%;height:auto}.mc rect{fill:var(--mut);opacity:.35}
-
 /* ============ Kartu identitas (hero) ============ */
 .idc{background:none;border:0;padding:0;aspect-ratio:auto}
 .card{position:relative;overflow:hidden;width:100%;background:var(--brand);color:var(--on);border-radius:28px;padding:34px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;box-shadow:0 26px 50px -28px rgba(15,34,67,.55);transition:transform .2s}
@@ -108,7 +106,7 @@ h1{font:700 clamp(38px,4.8vw,64px)/1.02 'Bricolage Grotesque',system-ui,sans-ser
 .av{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font:700 28px 'Bricolage Grotesque',sans-serif;background:color-mix(in srgb,var(--on) 18%,transparent)}
 .fl{display:grid;gap:4px;min-width:0}
 .fl small{font:600 12px 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;opacity:.75}
-.fl b{font:700 clamp(22px,2.6vw,32px)/1.1 'Bricolage Grotesque',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl b{font:700 clamp(20px,2.2vw,28px)/1.15 'Bricolage Grotesque',sans-serif;overflow-wrap:anywhere}
 .card hr{border:0;border-top:1px solid color-mix(in srgb,var(--on) 25%,transparent);width:100%;margin:0}
 [contenteditable]{outline:1.5px dashed transparent;outline-offset:5px;border-radius:6px;transition:outline-color .2s;cursor:text}
 [contenteditable]:hover,[contenteditable]:focus{outline-color:color-mix(in srgb,var(--on) 55%,transparent)}
@@ -130,6 +128,13 @@ h1{font:700 clamp(38px,4.8vw,64px)/1.02 'Bricolage Grotesque',system-ui,sans-ser
   .node{font-size:13px;gap:8px;min-height:42px;padding:6px 10px 6px 6px;border-radius:14px}
   .node i{width:26px;height:26px;border-radius:8px;font-size:12px}
   .node span{display:none}
+}
+@media (max-height:820px) and (min-width:861px){
+  .top,.bot{padding:14px 0}
+  h1{font-size:clamp(32px,3.9vw,50px)}.s0 h1{font-size:clamp(36px,4.6vw,58px)}
+  .lead{font-size:17px;margin-bottom:16px}
+  .pts li{padding:9px 0}.back{margin-bottom:0}
+  .act{margin-top:16px}
 }
 @media (max-width:860px){
   .s:not([hidden]){grid-template-columns:minmax(0,1fr);gap:28px;align-content:start;padding:14px 0 28px}

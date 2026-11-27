@@ -1,19 +1,20 @@
 /* =========================================================
-   Mind Mapping — presentasi interaktif (10 halaman)
+   Laporan PKL — presentasi interaktif (10 halaman)
    Ubah isi halaman di bagian DATA. Sisanya adalah mesin.
    ========================================================= */
 'use strict';
 
-/* ---------- DATA: tujuh materi (halaman 3–9) ---------- */
-// [nama, warna aksen, judul, paragraf, tiga poin, visual]
+/* ---------- DATA: tujuh bagian laporan (halaman 3–9) ---------- */
+// [nama, warna aksen, judul, paragraf, poin-poin, visual, (opsional) tombol tautan]
 const MATERI = [
-  ['Pengantar','#B93E24','Awali dari gambaran besar','Mind mapping membantu kita melihat hubungan antar gagasan secara cepat, terstruktur, dan menyenangkan.',['Dimulai dari satu ide inti','Menghubungkan informasi terkait','Mengubah ide rumit menjadi visual'],()=>peta('Ide inti',['Informasi','Hubungan','Visual'])],
-  ['Poin utama','#8F6100','Satu ide, banyak kemungkinan','Setiap cabang utama mewakili satu kategori. Gunakan kata kunci singkat agar informasi mudah dipindai.',['Tuliskan kata kunci','Bedakan kategori dengan warna','Prioritaskan informasi penting'],()=>peta('Topik',['Kata kunci','Warna','Prioritas'])],
-  ['Perbandingan','#1F6AA3','Linear atau visual?','Catatan biasa baik untuk detail, sedangkan mind map unggul saat kita perlu memahami pola dan keterkaitan.',['Catatan linear: urut dan detail','Mind map: ringkas dan terhubung','Keduanya dapat saling melengkapi'],()=>perbandingan()],
-  ['Tahapan','#0E7560','Bangun peta pikiranmu','Mulai sederhana, lalu kembangkan secara bertahap. Tidak perlu langsung sempurna pada percobaan pertama.',['Tentukan topik inti','Buat cabang kategori','Tambahkan detail pendukung'],()=>tahapan()],
-  ['Contoh','#66731A','Gunakan di kehidupan <span class="nw">sehari-hari</span>','Peta pikiran dapat dipakai untuk belajar, menyusun presentasi, merencanakan proyek, hingga mencatat ide.',['Rangkuman materi pelajaran','Rencana tugas kelompok','Persiapan ujian dan presentasi'],()=>peta('Fotosintesis',['Cahaya','Air','CO₂','Glukosa','Oksigen'])],
-  ['Rangkuman','#B03A5E','Lihat, hubungkan, pahami','Mind mapping mengubah kumpulan informasi menjadi struktur visual yang lebih mudah diingat dan dijelaskan.',['Visual memperkuat ingatan','Cabang menunjukkan hubungan','Kata kunci menjaga fokus'],()=>peta('Paham',['Visual','Cabang','Kata kunci'])],
-  ['Refleksi','#476775','Apa yang akan kamu petakan?','Pilih satu topik yang sedang kamu pelajari, kemudian coba pecah menjadi tiga sampai tujuh cabang utama.',['Apa inti topiknya?','Bagian mana yang paling penting?','Apa hubungan antar bagiannya?'],()=>peta('Topikmu',['?','?','?','?'],{putus:true})]
+  ['Pengantar','#B93E24','Belajar langsung di dunia kerja','PKL wajib bagi siswa kelas XI SMK TI Bali Global Denpasar untuk melatih adaptasi, tanggung jawab, dan penerapan ilmu di dunia kerja.',['Waktu: 24 Juli – 11 Desember 2026','Tempat: CV Karya Pratama Perkasa (JPT Retailindo), Denpasar','Jam kerja: Senin–Jumat 09.00–18.00, Sabtu 09.00–16.00'],()=>peta('PKL',['Waktu','Tempat','Jam kerja'])],
+  ['Perusahaan','#8F6100','Dari toko kecil di Sesetan','CV Karya Pratama Perkasa (JPT Retailindo) berkembang dari UD Jaya Pratama Teknik, usaha alat teknik di Denpasar sejak Februari 2001.',['2001: berawal dari toko alat teknik di Sesetan','2014: CV Karya Pratama Perkasa berdiri dengan konsep one-stop shopping','2023: mengembangkan e-commerce setelah masa pandemi'],()=>peta('JPT Retailindo',['2001','2008','2012','2014','2023'])],
+  ['Visi dan misi','#1F6AA3','Solusi alat teknik nomor 1 di Bali','Visi perusahaan: menjadi solusi kebutuhan alat-alat teknik dan industri nomor 1 di Bali. Tiga dari sembilan misinya:',['Memberikan pelayanan prima dan cepat','Menjalin hubungan saling menguntungkan dengan supplier dan konsumen','Meningkatkan potensi SDM agar lebih profesional'],()=>peta('Visi',['SDM','Pelayanan','Supplier'])],
+  ['Struktur','#0E7560','Lima bagian yang saling terhubung','Board of Director memimpin empat departemen yang bekerja sama menjaga operasional perusahaan.',['Sales: mencari pelanggan dan mencapai target penjualan','Customer Service (CS): informasi, bantuan, dan keluhan pelanggan','Warehouse: stok, penyimpanan, dan pengiriman barang','Accounting & Finance: transaksi, kas, dan laporan keuangan'],()=>peta('Direksi',['Sales','CS','Gudang','Keuangan'])],
+  ['Produk dan jasa','#66731A','Dari power tools sampai perlengkapan safety','Dijual lewat toko fisik di Jl. Raya Sesetan, Denpasar, dan situs resmi jptretailindo.com.',['Merek: Makita, Bosch, RYU, Ramco, Wipro, San Ei','Barang: perkakas, mesin industri, bengkel, pertanian, plumbing, listrik, safety','Jasa: pengadaan proyek, kemitraan distributor, konsultasi produk'],()=>peta('Produk',['Power tools','Mesin','Bengkel','Pertanian','Plumbing','Safety'])],
+  ['Kegiatan','#B03A5E','Kegiatan dari bulan ke bulan','Tugas dari atasan mencakup melengkapi gambar website perusahaan, belajar Git dan pemrograman, hingga projek besar.',['Juli–November: membuat gambar dengan ChatGPT untuk website perusahaan','Juli–Agustus: belajar Git, GitHub, dan pengantar pemrograman','September–Oktober: wallpaper karyawan dan suara paging pengumuman'],()=>peta('Kegiatan',['Gambar','Git & GitHub','Wallpaper','Paging','Portofolio'])],
+  ['Proyek','#476775','Membangun website portofolio pribadi','Projek besar dari pengarah PKL, dibuat dengan HTML, CSS, dan JavaScript dengan bantuan tools AI.',['Lima bagian: Home, About, Skill, Project, dan Contact','Riset di Perplexity dan ChatGPT, kerangka di Figma, kode bersama Claude','Versi dicatat dengan Git dan GitHub, dipublikasikan lewat Vercel'],()=>peta('Portofolio',['Home','About','Skill','Project','Contact']),
+    '<a class="btn p" href="https://portfoliopkl-psi.vercel.app/" target="_blank" rel="noopener">Buka website ↗</a><a class="btn" href="https://github.com/ImLyannn/portfoliopkl" target="_blank" rel="noopener">Lihat GitHub ↗</a>']
 ];
 
 /* ---------- Pembantu ---------- */
@@ -47,35 +48,25 @@ function peta(pusat, cabang, o = {}) {
     : `<tspan x="${cx}" y="${cy + 6}">${esc(pusat)}</tspan>`);
   return `<svg viewBox="0 0 440 400" role="img" aria-label="Peta pikiran: ${esc(pusat || 'topik')}">${garis}${sub}<circle class="ct" cx="${cx}" cy="${cy}" r="${r}"/><text class="cl">${teks}</text>${node}</svg>`;
 }
-function perbandingan() {
-  const lebar = [300, 240, 280, 180, 260, 140];
-  const bar = `<svg viewBox="0 0 440 400" aria-hidden="true">${lebar.map((w, i) => `<rect x="40" y="${50 + i * 52}" width="${w}" height="24" rx="12"/>`).join('')}</svg>`;
-  return `<div class="cmp"><div class="mc"><b>Catatan linear</b>${bar}</div><div class="mc"><b>Mind map</b>${peta('', ['', '', '', '', ''], {mini: 1, sub: 1})}</div></div>`;
-}
-function tahapan() {
-  const t = [['1 · Topik', []], ['2 · Cabang', ['', '', '']], ['3 · Detail', ['', '', '']]];
-  return `<div class="cmp">${t.map((x, i) => `<div class="mc"><b>${x[0]}</b>${peta('', x[1], {mini: 1, sub: i === 2})}</div>`).join('')}</div>`;
-}
-
 /* ---------- Penyusun halaman ---------- */
 const bagian = (i, c, isi) => `<section class="s s${i} wrap" id="s${i}" style="--c:${c}" hidden>${isi}</section>`;
-const detail = (i, eb, c, h, p, poin, v, kembali = true, kelas = '') => bagian(i, c,
-  `<div class="tx">${kembali ? '<button class="back" type="button" data-go="1">← Peta materi</button>' : ''}<p class="eb">${eb}</p><h1>${h}</h1><p class="lead">${p}</p><ol class="pts">${poin.map(x => `<li>${x}</li>`).join('')}</ol></div><div class="vis ${kelas}">${v}</div>`);
+const detail = (i, eb, c, h, p, poin, v, kembali = true, kelas = '', aksi = '') => bagian(i, c,
+  `<div class="tx">${kembali ? '<button class="back" type="button" data-go="1">← Peta laporan</button>' : ''}<p class="eb">${eb}</p><h1>${h}</h1><p class="lead">${p}</p><ol class="pts">${poin.map(x => `<li>${x}</li>`).join('')}</ol>${aksi ? `<div class="act">${aksi}</div>` : ''}</div><div class="vis ${kelas}">${v}</div>`);
 
 // posisi tujuh bubble di halaman 2 (melingkar)
 const titik = MATERI.map((m, i) => { const a = -Math.PI / 2 + i * 2 * Math.PI / MATERI.length; return [50 + 35 * Math.cos(a), 50 + 40 * Math.sin(a), m, i]; });
 
 let html = '';
 // Halaman 1 — hero
-html += bagian(0, '#B93E24', `<div class="tx"><p class="pill"><i></i>Presentasi interaktif</p><p class="eb">Belajar menyusun ide</p><h1>Berpikir lebih <span class="hl">terarah</span> dengan mind mapping.</h1><p class="lead">Sebuah perjalanan visual untuk menemukan hubungan, menyederhanakan informasi, dan menyampaikan gagasan.</p><button class="btn p" type="button" data-go="1">Mulai menjelajah →</button></div>
-<div class="vis idc"><div class="card"><svg class="arcs" viewBox="0 0 300 300" aria-hidden="true"><circle cx="190" cy="110" r="100"/><circle cx="250" cy="150" r="100"/></svg><div class="av" id="av">S</div><div class="fl"><small>Disusun oleh</small><b id="nm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nama siswa">Nama Panjang Siswa</b><span>NIS · <span id="ni" contenteditable="true" spellcheck="false" role="textbox" aria-label="NIS">123456789</span></span></div><hr><div class="fl"><small>Nama sekolah</small><b id="sc" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nama sekolah">SMA Nusantara</b></div></div></div>`);
+html += bagian(0, '#B93E24', `<div class="tx"><p class="pill"><i></i>Laporan PKL · Rekayasa Perangkat Lunak</p><p class="eb">Praktik Kerja Lapangan 2026</p><h1>Praktik kerja lapangan di <span class="hl">JPT Retailindo</span>.</h1><p class="lead">Perjalanan PKL di CV Karya Pratama Perkasa, Denpasar, pada 24 Juli sampai 11 Desember 2026: mengenal perusahaan, mengerjakan tugas, dan membangun website portofolio.</p><button class="btn p" type="button" data-go="1">Mulai menjelajah →</button></div>
+<div class="vis idc"><div class="card"><svg class="arcs" viewBox="0 0 300 300" aria-hidden="true"><circle cx="190" cy="110" r="100"/><circle cx="250" cy="150" r="100"/></svg><div class="av" id="av">B</div><div class="fl"><small>Disusun oleh</small><b id="nm" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nama siswa">Brilliant Almighty Nimbuzz Dafolky</b><span>NIS · <span id="ni" contenteditable="true" spellcheck="false" role="textbox" aria-label="NIS">7415</span> · <span id="kl" contenteditable="true" spellcheck="false" role="textbox" aria-label="Kelas">XI RPL 1</span></span></div><hr><div class="fl"><small>Nama sekolah</small><b id="sc" contenteditable="true" spellcheck="false" role="textbox" aria-label="Nama sekolah">SMK TI Bali Global Denpasar</b></div></div></div>`);
 // Halaman 2 — peta materi
-html += bagian(1, '#1B3566', `<div class="tx"><p class="eb">02 · Peta materi</p><h1>Satu inti, tujuh sudut pandang.</h1><p class="lead">Klik salah satu bubble untuk membuka bagian yang ingin kamu jelajahi.</p></div>
-<div class="stage"><svg class="sl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)" stroke-dasharray="1 1.5" stroke-width=".3"/>${titik.map(n => `<line class="ln" pathLength="1" style="stroke-width:.5" x1="50" y1="50" x2="${f1(n[0])}" y2="${f1(n[1])}"/>`).join('')}</svg><div class="core"><span>Mind Mapping<small>Ide menjadi terhubung</small></span></div>${titik.map(n => `<button class="node" type="button" style="left:${f1(n[0])}%;top:${f1(n[1])}%;--c:${n[2][1]}" data-go="${n[3] + 2}"><i>${n[3] + 1}</i>${n[2][0]}<span aria-hidden="true">↗</span></button>`).join('')}</div>`);
+html += bagian(1, '#1B3566', `<div class="tx"><p class="eb">02 · Peta laporan</p><h1>Satu laporan, tujuh bagian.</h1><p class="lead">Klik salah satu bubble untuk membuka bagian laporan yang ingin kamu lihat.</p></div>
+<div class="stage"><svg class="sl" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)" stroke-dasharray="1 1.5" stroke-width=".3"/>${titik.map(n => `<line class="ln" pathLength="1" style="stroke-width:.5" x1="50" y1="50" x2="${f1(n[0])}" y2="${f1(n[1])}"/>`).join('')}</svg><div class="core"><span>Laporan PKL<small>JPT Retailindo</small></span></div>${titik.map(n => `<button class="node" type="button" style="left:${f1(n[0])}%;top:${f1(n[1])}%;--c:${n[2][1]}" data-go="${n[3] + 2}"><i>${n[3] + 1}</i>${n[2][0]}<span aria-hidden="true">↗</span></button>`).join('')}</div>`);
 // Halaman 3–9 — materi
-MATERI.forEach((m, i) => { html += detail(i + 2, `0${i + 1} · ${m[0]}`, m[1], m[2], m[3], m[4], m[5]()); });
-// Halaman 10 — diskusi
-html += detail(9, 'Diskusi', '#B93E24', 'Ada yang ingin <span class="hl">ditanyakan?</span>', 'Mari diskusikan ide, hubungan, atau bagian dari mind mapping yang masih ingin kamu pahami lebih dalam.', ['Bagaimana cara menentukan ide inti?', 'Berapa jumlah cabang yang ideal?', 'Kapan mind map sebaiknya digunakan?'], peta('?', ['Ide', 'Koneksi', 'Diskusi']), false, 'dk');
+MATERI.forEach((m, i) => { html += detail(i + 2, `0${i + 1} · ${m[0]}`, m[1], m[2], m[3], m[4], m[5](), true, '', m[6] || ''); });
+// Halaman 10 — penutup
+html += detail(9, 'Penutup', '#B93E24', 'Terima kasih, ada yang <span class="hl">ditanyakan?</span>', 'PKL memberi pengalaman kerja yang tidak selalu didapat di sekolah: ketelitian, kemandirian, dan tanggung jawab, serta pemahaman bahwa prompt yang jelas menentukan kualitas hasil AI.', ['Saran untuk perusahaan: pertahankan bimbingan dan beri tugas yang bervariasi sesuai bidang keahlian', 'Saran untuk sekolah: perbarui materi prompting, tools AI, Word, Git dan GitHub, serta HTML, CSS, JavaScript', 'Silakan sampaikan pertanyaan atau tanggapan'], peta('Terima kasih', ['Kesimpulan', 'Saran', 'Diskusi']), false, 'dk');
 
 $('#main').innerHTML = html;
 
